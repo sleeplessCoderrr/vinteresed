@@ -79,4 +79,17 @@ export class AuthServiceService {
       select: { id: true, email: true, username: true },
     });
   }
+
+  async searchUsers(query: string) {
+    return this.prisma.user.findMany({
+      where: {
+        username: {
+          contains: query,
+          mode: 'insensitive',
+        },
+      },
+      select: { id: true, email: true, username: true },
+      take: 50,
+    });
+  }
 }

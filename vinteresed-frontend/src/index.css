@@ -2,8 +2,11 @@
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
+@custom-variant light (&:is(.light *));
 
-:root {
+/* Dark theme (default) */
+:root,
+.dark {
   --radius: 0.5rem;
   --pinterest-red: #e60023;
   --pinterest-red-hover: #ad081b;
@@ -39,10 +42,39 @@
   --sidebar-accent-foreground: #ffffff;
   --sidebar-border: #404040;
   --sidebar-ring: #e60023;
+  color-scheme: dark;
 }
 
-html {
-  color-scheme: dark;
+/* Light theme */
+.light {
+  --background: #ffffff;
+  --foreground: #1a1a1a;
+  --card: #f8f8f8;
+  --card-foreground: #1a1a1a;
+  --popover: #ffffff;
+  --popover-foreground: #1a1a1a;
+  --primary: #e60023;
+  --primary-foreground: #ffffff;
+  --secondary: #f0f0f0;
+  --secondary-foreground: #1a1a1a;
+  --muted: #f0f0f0;
+  --muted-foreground: #666666;
+  --accent: #f0f0f0;
+  --accent-foreground: #1a1a1a;
+  --destructive: #e60023;
+  --destructive-foreground: #ffffff;
+  --border: #e0e0e0;
+  --input: #f0f0f0;
+  --ring: #e60023;
+  --sidebar: #f8f8f8;
+  --sidebar-foreground: #1a1a1a;
+  --sidebar-primary: #e60023;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f0f0f0;
+  --sidebar-accent-foreground: #1a1a1a;
+  --sidebar-border: #e0e0e0;
+  --sidebar-ring: #e60023;
+  color-scheme: light;
 }
 
 @theme inline {
@@ -101,6 +133,7 @@ html {
     color: var(--foreground);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
 
   #root {

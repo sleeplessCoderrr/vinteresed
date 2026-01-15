@@ -92,12 +92,38 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
   Serializable: 'Serializable'
 });
 
+exports.Prisma.ImageScalarFieldEnum = {
+  id: 'id',
+  data: 'data',
+  mimeType: 'mimeType',
+  filename: 'filename',
+  size: 'size',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.PinScalarFieldEnum = {
   id: 'id',
   title: 'title',
   content: 'content',
   imageUrl: 'imageUrl',
+  imageId: 'imageId',
   userId: 'userId',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.CommentScalarFieldEnum = {
+  id: 'id',
+  text: 'text',
+  userId: 'userId',
+  username: 'username',
+  pinId: 'pinId',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.SavedPinScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  pinId: 'pinId',
   createdAt: 'createdAt'
 };
 
@@ -118,7 +144,10 @@ exports.Prisma.NullsOrder = {
 
 
 exports.Prisma.ModelName = {
-  Pin: 'Pin'
+  Image: 'Image',
+  Pin: 'Pin',
+  Comment: 'Comment',
+  SavedPin: 'SavedPin'
 };
 /**
  * Create the Client
@@ -128,10 +157,10 @@ const config = {
   "clientVersion": "7.2.0",
   "engineVersion": "0c8ef2ce45c83248ab3df073180d5eda9e8be7a3",
   "activeProvider": "postgresql",
-  "inlineSchema": "generator client {\n  provider = \"prisma-client-js\"\n  output   = \"../generated/prisma\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n}\n\nmodel Pin {\n  id        String   @id @default(uuid())\n  title     String\n  content   String?\n  imageUrl  String\n  userId    String\n  createdAt DateTime @default(now())\n}\n"
+  "inlineSchema": "generator client {\n  provider = \"prisma-client-js\"\n  output   = \"../generated/prisma\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n}\n\nmodel Image {\n  id        String   @id @default(uuid())\n  data      Bytes\n  mimeType  String\n  filename  String\n  size      Int\n  createdAt DateTime @default(now())\n  pins      Pin[]\n}\n\nmodel Pin {\n  id        String     @id @default(uuid())\n  title     String\n  content   String?\n  imageUrl  String?\n  imageId   String?\n  image     Image?     @relation(fields: [imageId], references: [id])\n  userId    String\n  createdAt DateTime   @default(now())\n  comments  Comment[]\n  savedBy   SavedPin[]\n}\n\nmodel Comment {\n  id        String   @id @default(uuid())\n  text      String\n  userId    String\n  username  String\n  pinId     String\n  pin       Pin      @relation(fields: [pinId], references: [id], onDelete: Cascade)\n  createdAt DateTime @default(now())\n}\n\nmodel SavedPin {\n  id        String   @id @default(uuid())\n  userId    String\n  pinId     String\n  pin       Pin      @relation(fields: [pinId], references: [id], onDelete: Cascade)\n  createdAt DateTime @default(now())\n\n  @@unique([userId, pinId])\n}\n"
 }
 
-config.runtimeDataModel = JSON.parse("{\"models\":{\"Pin\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"title\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"content\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"imageUrl\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"userId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"}],\"dbName\":null}},\"enums\":{},\"types\":{}}")
+config.runtimeDataModel = JSON.parse("{\"models\":{\"Image\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"data\",\"kind\":\"scalar\",\"type\":\"Bytes\"},{\"name\":\"mimeType\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"filename\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"size\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"pins\",\"kind\":\"object\",\"type\":\"Pin\",\"relationName\":\"ImageToPin\"}],\"dbName\":null},\"Pin\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"title\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"content\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"imageUrl\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"imageId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"image\",\"kind\":\"object\",\"type\":\"Image\",\"relationName\":\"ImageToPin\"},{\"name\":\"userId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"comments\",\"kind\":\"object\",\"type\":\"Comment\",\"relationName\":\"CommentToPin\"},{\"name\":\"savedBy\",\"kind\":\"object\",\"type\":\"SavedPin\",\"relationName\":\"PinToSavedPin\"}],\"dbName\":null},\"Comment\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"text\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"userId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"username\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"pinId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"pin\",\"kind\":\"object\",\"type\":\"Pin\",\"relationName\":\"CommentToPin\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"}],\"dbName\":null},\"SavedPin\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"userId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"pinId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"pin\",\"kind\":\"object\",\"type\":\"Pin\",\"relationName\":\"PinToSavedPin\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"}],\"dbName\":null}},\"enums\":{},\"types\":{}}")
 defineDmmfProperty(exports.Prisma, config.runtimeDataModel)
 config.compilerWasm = {
   getRuntime: async () => require('./query_compiler_bg.js'),

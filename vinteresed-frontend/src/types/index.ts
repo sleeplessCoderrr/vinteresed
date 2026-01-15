@@ -19,19 +19,44 @@ export interface UserProfile {
   updatedAt: string;
 }
 
+export interface Comment {
+  id: string;
+  text: string;
+  userId: string;
+  username: string;
+  pinId: string;
+  createdAt: string;
+}
+
 export interface Pin {
   id: string;
   title: string;
   content?: string;
-  imageUrl: string;
+  imageUrl?: string;
+  imageId?: string;
   userId: string;
   createdAt: string;
+  comments?: Comment[];
+}
+
+export interface SavedPin {
+  id: string;
+  userId: string;
+  pinId: string;
+  createdAt: string;
+  pin?: Pin;
 }
 
 export interface CreatePinDto {
   title: string;
   content?: string;
-  imageUrl: string;
+  imageUrl?: string;
+  imageId?: string;
+}
+
+export interface CreateCommentDto {
+  text: string;
+  username: string;
 }
 
 export interface RegisterDto {

@@ -1,5 +1,5 @@
-import { Controller, Post, Body, HttpCode, HttpStatus } from '@nestjs/common';
-import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
+import { Controller, Post, Get, Body, Query, HttpCode, HttpStatus } from '@nestjs/common';
+import { ApiTags, ApiOperation, ApiResponse, ApiQuery } from '@nestjs/swagger';
 import { AuthServiceService } from './auth-service.service';
 import { RegisterDto, LoginDto, AuthResponseDto } from './dto';
 
@@ -23,5 +23,13 @@ export class AuthServiceController {
   @ApiResponse({ status: 401, description: 'Invalid credentials' })
   async login(@Body() loginDto: LoginDto): Promise<AuthResponseDto> {
     return this.authService.login(loginDto);
+  }
+
+  @Get('search')
+  @ApiOperation({ summary: 'Search users by username' })
+  @ApiQuery({ name: 'q', required: true, description: 'Search query' })
+  @ApiResponse({ status: 200, description: 'List of matching users' })
+  async searchUsers(@Query('q') query: string) {
+    return this.authService.searchUsers(query || '');
   }
 }

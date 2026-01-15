@@ -120,12 +120,38 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
   Serializable: 'Serializable'
 });
 
+exports.Prisma.ImageScalarFieldEnum = {
+  id: 'id',
+  data: 'data',
+  mimeType: 'mimeType',
+  filename: 'filename',
+  size: 'size',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.PinScalarFieldEnum = {
   id: 'id',
   title: 'title',
   content: 'content',
   imageUrl: 'imageUrl',
+  imageId: 'imageId',
   userId: 'userId',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.CommentScalarFieldEnum = {
+  id: 'id',
+  text: 'text',
+  userId: 'userId',
+  username: 'username',
+  pinId: 'pinId',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.SavedPinScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  pinId: 'pinId',
   createdAt: 'createdAt'
 };
 
@@ -146,7 +172,10 @@ exports.Prisma.NullsOrder = {
 
 
 exports.Prisma.ModelName = {
-  Pin: 'Pin'
+  Image: 'Image',
+  Pin: 'Pin',
+  Comment: 'Comment',
+  SavedPin: 'SavedPin'
 };
 
 /**

@@ -2,10 +2,8 @@ services:
   postgres:
     image: postgres:15
     container_name: vinteresed-postgres
-    environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: vinteresed
+    env_file:
+      - .env.docker
     ports:
       - "5432:5432"
     volumes:
@@ -22,14 +20,12 @@ services:
       context: .
       dockerfile: apps/vinteresed-backend/Dockerfile
     container_name: api-gateway
+    env_file:
+      - .env.docker
     environment:
-      PORT: 3000
-      AUTH_SERVICE_URL: http://auth-service:3001
-      USER_SERVICE_URL: http://user-service:3002
-      POST_SERVICE_URL: http://post-service:3003
-      JWT_SECRET: ${JWT_SECRET}
+      - PORT=${API_GATEWAY_PORT:-3000}
     ports:
-      - "3000:3000"
+      - "${API_GATEWAY_PORT:-3000}:${API_GATEWAY_PORT:-3000}"
     depends_on:
       - auth-service
       - user-service
@@ -40,12 +36,13 @@ services:
       context: .
       dockerfile: apps/auth-service/Dockerfile
     container_name: auth-service
+    env_file:
+      - .env.docker
     environment:
-      PORT: 3001
-      AUTH_DATABASE_URL: postgresql://postgres:postgres@postgres:5432/auth_db
-      JWT_SECRET: ${JWT_SECRET}
+      - PORT=${AUTH_SERVICE_PORT:-3001}
+      - DATABASE_URL=${AUTH_DATABASE_URL}
     ports:
-      - "3001:3001"
+      - "${AUTH_SERVICE_PORT:-3001}:${AUTH_SERVICE_PORT:-3001}"
     depends_on:
       postgres:
         condition: service_healthy
@@ -55,12 +52,13 @@ services:
       context: .
       dockerfile: apps/user-service/Dockerfile
     container_name: user-service
+    env_file:
+      - .env.docker
     environment:
-      PORT: 3002
-      USER_DATABASE_URL: postgresql://postgres:postgres@postgres:5432/user_db
-      JWT_SECRET: ${JWT_SECRET}
+      - PORT=${USER_SERVICE_PORT:-3002}
+      - DATABASE_URL=${USER_DATABASE_URL}
     ports:
-      - "3002:3002"
+      - "${USER_SERVICE_PORT:-3002}:${USER_SERVICE_PORT:-3002}"
     depends_on:
       postgres:
         condition: service_healthy
@@ -70,12 +68,15 @@ services:
       context: .
       dockerfile: apps/post-service/Dockerfile
     container_name: post-service
+    env_file:
+      - .env.docker
     environment:
-      PORT: 3003
-      POST_DATABASE_URL: postgresql://postgres:postgres@postgres:5432/post_db
-      JWT_SECRET: ${JWT_SECRET}
+      - PORT=${POST_SERVICE_PORT:-3003}
+      - DATABASE_URL=${POST_DATABASE_URL}
+      - CACHE_TTL=${CACHE_TTL:-60000}
+      - CACHE_MAX_ITEMS=${CACHE_MAX_ITEMS:-100}
     ports:
-      - "3003:3003"
+      - "${POST_SERVICE_PORT:-3003}:${POST_SERVICE_PORT:-3003}"
     depends_on:
       postgres:
         condition: service_healthy

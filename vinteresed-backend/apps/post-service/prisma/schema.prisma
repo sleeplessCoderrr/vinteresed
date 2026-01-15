@@ -7,11 +7,45 @@ datasource db {
   provider = "postgresql"
 }
 
-model Pin {
+model Image {
   id        String   @id @default(uuid())
+  data      Bytes
+  mimeType  String
+  filename  String
+  size      Int
+  createdAt DateTime @default(now())
+  pins      Pin[]
+}
+
+model Pin {
+  id        String      @id @default(uuid())
   title     String
   content   String?
-  imageUrl  String
+  imageUrl  String?
+  imageId   String?
+  image     Image?      @relation(fields: [imageId], references: [id])
   userId    String
+  createdAt DateTime    @default(now())
+  comments  Comment[]
+  savedBy   SavedPin[]
+}
+
+model Comment {
+  id        String   @id @default(uuid())
+  text      String
+  userId    String
+  username  String
+  pinId     String
+  pin       Pin      @relation(fields: [pinId], references: [id], onDelete: Cascade)
   createdAt DateTime @default(now())
+}
+
+model SavedPin {
+  id        String   @id @default(uuid())
+  userId    String
+  pinId     String
+  pin       Pin      @relation(fields: [pinId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, pinId])
 }

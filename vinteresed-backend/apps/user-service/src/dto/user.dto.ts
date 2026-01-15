@@ -2,62 +2,83 @@ import { IsString, IsOptional, IsUrl } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 export class CreateProfileDto {
-  @ApiProperty()
+  @ApiProperty({ 
+    example: 'uuid-user-id',
+    description: 'User ID from auth service'
+  })
   @IsString()
   userId: string;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ 
+    example: 'John Doe',
+    description: 'Display name shown on profile'
+  })
   @IsString()
   @IsOptional()
   displayName?: string;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ 
+    example: 'I love creating and sharing ideas!',
+    description: 'User bio/description'
+  })
   @IsString()
   @IsOptional()
   bio?: string;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ 
+    example: 'https://example.com/avatar.jpg',
+    description: 'Profile avatar image URL'
+  })
   @IsUrl()
   @IsOptional()
   avatarUrl?: string;
 }
 
 export class UpdateProfileDto {
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ 
+    example: 'John Doe',
+    description: 'Display name shown on profile'
+  })
   @IsString()
   @IsOptional()
   displayName?: string;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ 
+    example: 'I love creating and sharing ideas!',
+    description: 'User bio/description'
+  })
   @IsString()
   @IsOptional()
   bio?: string;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ 
+    example: 'https://example.com/avatar.jpg',
+    description: 'Profile avatar image URL'
+  })
   @IsUrl()
   @IsOptional()
   avatarUrl?: string;
 }
 
 export class UserProfileResponseDto {
-  @ApiProperty()
+  @ApiProperty({ example: 'uuid-profile-id' })
   id: string;
 
-  @ApiProperty()
+  @ApiProperty({ example: 'uuid-user-id' })
   userId: string;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ example: 'John Doe' })
   displayName?: string;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ example: 'I love creating and sharing ideas!' })
   bio?: string;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ example: 'https://example.com/avatar.jpg' })
   avatarUrl?: string;
 
-  @ApiProperty()
+  @ApiProperty({ example: '2024-01-15T12:00:00.000Z' })
   createdAt: Date;
 
-  @ApiProperty()
+  @ApiProperty({ example: '2024-01-15T12:00:00.000Z' })
   updatedAt: Date;
 }
